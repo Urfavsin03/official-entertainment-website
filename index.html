@@ -41,14 +41,67 @@ footer .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 footer a{color:var(--text-2)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 @media(max-width:480px){main{padding:32px 16px 48px}section{padding:40px 0}.release-poster{min-height:400px;padding:20px}.poster-title{font-size:52px}}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:0 0 20px}
+.covers figure{margin:0}.covers img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid #6e5a2a}
+@media(max-width:520px){.covers{grid-template-columns:minmax(0,1fr)}}
+.tracks{margin:0 0 20px;padding-left:1.6em;color:var(--text-2);columns:2;column-gap:32px;max-width:720px;font-size:15px}
+@media(max-width:520px){.tracks{columns:1}}
+.flip{max-width:420px;margin:8px auto 0;perspective:1600px;outline:none;touch-action:pan-y}
+.flip:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:12px}
+.stack{position:relative}
+.stack::before,.stack::after{content:"";position:absolute;left:5%;right:5%;height:16px;border-radius:0 0 10px 10px;background:#d9dcd5}
+.stack::before{bottom:-8px;left:3%;right:3%;background:#e8eae4;z-index:-1}
+.stack::after{bottom:-15px;z-index:-2;background:#bfc3bb}
+.stack img{display:block;width:100%;height:auto;border-radius:10px}
+.stack img.flipping{position:absolute;inset:0;transform-origin:50% 3%;backface-visibility:hidden}
+.flipping.up{animation:flipUp .55s cubic-bezier(.4,.1,.6,1) forwards}
+.flipping.down{animation:flipDown .55s cubic-bezier(.4,.1,.6,1) forwards}
+@keyframes flipUp{from{transform:rotateX(0);filter:brightness(1)}to{transform:rotateX(90deg);filter:brightness(.55)}}
+@keyframes flipDown{from{transform:rotateX(90deg);filter:brightness(.55)}to{transform:rotateX(0);filter:brightness(1)}}
+.flip-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:420px;margin:28px auto 8px}
+.flip-nav button,.flip-today{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.flip-nav button:hover,.flip-today:hover{border-color:var(--accent)}
+.flip-nav button:focus-visible,.flip-today:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.flip-today{display:block;margin:0 auto 8px}
+@media(prefers-reduced-motion:reduce){.flipping{animation:none!important}}
 </style><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onload=a;b.appendChild(c)}loadScript(function(){if(window.beTracker)beTracker.t({hash:"554e7ecf43ed903097837414b1f2f532"})});</script></head>
 <body><header><div class="brand">OFFICIAL <span>ENTERTAINMENT</span></div></header><main>
 <section class="feature" aria-label="Featured release">
-<h1>Ethics Nixon</h1><p class="meta">Built From Nothing · 5-song EP · out now</p>
-<div class="release-poster" role="img" aria-label="Built From Nothing, five-song EP by Ethics Nixon, out now"><div class="poster-top">ETHICS NIXON</div><div class="poster-art"><div class="crown">♛</div><div class="poster-title">BUILT<br>FROM<br>NOTHING</div></div><div class="poster-bottom">5-SONG EP <span>OUT NOW</span></div></div>
-<a class="product" href="https://music.apple.com/us/album/built-from-nothing-ep/6824751587" target="_blank" rel="noopener noreferrer"><span><strong>Listen on Apple Music</strong></span><span class="arrow">↗</span></a>
+<h1>Ethics Nixon</h1><p class="meta" id="twate-meta">The World According to Ethics · 12-song album · out Dec 21, 11:11 AM ET</p>
+<div class="covers"><figure><img src="/assets/music/twate-front.jpg" width="1000" height="1000" alt="The World According to Ethics, front cover: a red dragon's eye holding a gold city, Ethics Nixon"></figure><figure><img src="/assets/music/twate-back.jpg" width="1000" height="1000" loading="lazy" alt="The World According to Ethics, back cover with the 12-song track list"></figure></div>
+<ol class="tracks"><li>The World According to Ethics (Interlude)</li><li>Naked Eyes</li><li>Hot to Def</li><li>Freestyle (16.04)</li><li>Words from the Heart</li><li>Consider Myself Dead</li><li>Jailhouse Quote</li><li>Open Your Eyes</li><li>F.E.A.R.</li><li>The Philosophy of Ethics</li><li>Ground Rules</li><li>Million and One</li></ol>
+<a class="product" href="https://music.apple.com/us/album/built-from-nothing-ep/6824751587" target="_blank" rel="noopener noreferrer"><span><strong>Built From Nothing EP on Apple Music</strong></span><span class="arrow">↗</span></a>
+<script>(function(){if(Date.now()>=Date.UTC(2026,11,21,16,11)){var m=document.getElementById("twate-meta");if(m)m.textContent="The World According to Ethics · 12-song album · out now"}})();</script>
 </section>
-<section aria-label="Dad Proof video"><h2>Dad Proof: Dark by Five</h2><div class="frame"><video controls playsinline preload="metadata" poster="/assets/video/dad-proof-dark-by-five.jpg"><source src="/assets/video/dad-proof-dark-by-five.mp4" type="video/mp4">Your browser can't play this video.</video></div><p class="caption">Dad Proof is on the App Store and Google Play, in English, Spanish, French, German and Portuguese.</p></section>
+<section aria-label="Dad Proof calendar"><h2>Dad Proof: a feature for every day</h2>
+<div class="flip" id="flip" tabindex="0" aria-roledescription="flip calendar" aria-label="Dad Proof calendar. Use the arrows or swipe to flip days.">
+<div class="stack"><img id="flip-page" src="/assets/calendar/day-01.jpg" width="720" height="1194" alt="Day 1 of any month: Dad Proof feature"></div>
+</div>
+<div class="flip-nav"><button type="button" id="flip-prev" aria-label="Previous day">‹ Back</button><span id="flip-day" class="meta">Day 1 of 31</span><button type="button" id="flip-next" aria-label="Next day">Next ›</button></div>
+<button type="button" id="flip-today" class="flip-today">Today</button>
+<p class="caption">Dad Proof is on the App Store and Google Play, in English, Spanish, French, German and Portuguese.</p>
+<script>(function(){
+var T=["Snap every receipt","Log how you paid","Count more than cash","See what you've given","Sort it and import it","Enter your order once","Know where you stand","Keep every case apart","Bring in the official record","Log every visit","Filter your visits","Check in with yourself","Plan it on one calendar","Log every conversation","Keep your proof together","Prove you paid","Never miss a deadline","Get ready for court","Sign your declaration","Your case on one page","Make the binder","Every page labeled","Records that hold up","Get help in your state","Keep the good moments","A year in one book","Make it yours","Never lose your records","Private by design","Built for every dad","Own it, or gift it"];
+var img=document.getElementById("flip-page"),box=document.getElementById("flip"),lab=document.getElementById("flip-day");
+var today=new Date().getDate(),cur=today,busy=false,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function src(d){return "/assets/calendar/day-"+(d<10?"0":"")+d+".jpg"}
+function set(d){img.src=src(d);img.alt="Day "+d+" of any month: "+T[d-1];lab.textContent="Day "+d+" of 31"+(d===today?" · today":"");
+ var n=d%31+1,p=(d+29)%31+1;[n,p].forEach(function(x){var i=new Image();i.src=src(x)})}
+function go(dir){if(busy)return;var d=(cur-1+dir+31)%31+1;
+ if(still){cur=d;set(d);return}
+ busy=true;var top=img.cloneNode();top.className="flipping "+(dir>0?"up":"down");top.removeAttribute("id");
+ if(dir>0){img.parentNode.appendChild(top);cur=d;set(d)}else{top.src=src(d);top.className="flipping down";img.parentNode.appendChild(top)}
+ top.addEventListener("animationend",function(){if(dir<0){cur=d;set(d)}top.remove();busy=false},{once:true});
+ setTimeout(function(){if(top.parentNode){if(dir<0){cur=d;set(d)}top.remove();busy=false}},900)}
+document.getElementById("flip-next").onclick=function(){go(1)};
+document.getElementById("flip-prev").onclick=function(){go(-1)};
+document.getElementById("flip-today").onclick=function(){if(cur!==today){cur=today;set(today)}};
+box.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){go(1);e.preventDefault()}if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}});
+var sx=null,sy=null;box.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+box.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else if(dy<-50&&Math.abs(dy)>Math.abs(dx))go(1);else if(dy>50&&Math.abs(dy)>Math.abs(dx))go(-1);sx=null},{passive:true});
+set(cur)})();</script>
+</section>
 <section aria-label="Creative and copyright services"><h2>Services</h2><a class="product" href="/services.html"><span><strong>Creative services and copyright preparation</strong></span><span class="arrow">↗</span></a></section>
 <section aria-label="Books"><h2>E-books</h2><a class="product" href="/books.html"><span><strong>All five books</strong></span><span class="arrow">↗</span></a></section>
 <section aria-label="Creator Vault"><h2>Creator Vault</h2><p class="note">Proof you made it, and one place to finish it. Creator is $100 a year if you subscribe by March 31, 2027.</p><a class="product" href="https://creatorvault-app.netlify.app" target="_blank" rel="noopener noreferrer"><span><strong>Open Creator Vault</strong></span><span class="arrow">↗</span></a></section>
