@@ -46,18 +46,19 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-of
 @media(max-width:520px){.covers{grid-template-columns:minmax(0,1fr)}}
 .tracks{margin:0 0 20px;padding-left:1.6em;color:var(--text-2);columns:2;column-gap:32px;max-width:720px;font-size:15px}
 @media(max-width:520px){.tracks{columns:1}}
-.flip{max-width:420px;margin:8px auto 0;perspective:1600px;outline:none;touch-action:pan-y}
+.flip{position:relative;max-width:420px;margin:8px auto 0;padding-bottom:34px;perspective:1600px;outline:none;touch-action:pan-y}
+.flip::after{content:"";position:absolute;left:1%;right:1%;bottom:0;height:46px;background:linear-gradient(#232823,#101310);border-radius:4px 4px 10px 10px;clip-path:polygon(2% 0,98% 0,100% 100%,0 100%);box-shadow:0 14px 24px rgba(0,0,0,.6)}
 .flip:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:12px}
-.stack{position:relative}
-.stack::before,.stack::after{content:"";position:absolute;left:5%;right:5%;height:16px;border-radius:0 0 10px 10px;background:#d9dcd5}
-.stack::before{bottom:-8px;left:3%;right:3%;background:#e8eae4;z-index:-1}
-.stack::after{bottom:-15px;z-index:-2;background:#bfc3bb}
+.stack{position:relative;z-index:1}
+.stack::before,.stack::after{content:"";position:absolute;left:5%;right:5%;height:16px;border-radius:0 0 10px 10px;background:#a7cdb2}
+.stack::before{bottom:-8px;left:3%;right:3%;background:#b4d8bf;z-index:-1}
+.stack::after{bottom:-15px;z-index:-2;background:#8fbb9c}
 .stack img{display:block;width:100%;height:auto;border-radius:10px}
-.stack img.flipping{position:absolute;inset:0;transform-origin:50% 3%;backface-visibility:hidden}
+.stack img.flipping{position:absolute;inset:0;transform-origin:50% 8%;backface-visibility:hidden}
 .flipping.up{animation:flipUp .55s cubic-bezier(.4,.1,.6,1) forwards}
 .flipping.down{animation:flipDown .55s cubic-bezier(.4,.1,.6,1) forwards}
-@keyframes flipUp{from{transform:rotateX(0);filter:brightness(1)}to{transform:rotateX(90deg);filter:brightness(.55)}}
-@keyframes flipDown{from{transform:rotateX(90deg);filter:brightness(.55)}to{transform:rotateX(0);filter:brightness(1)}}
+@keyframes flipUp{from{transform:rotateX(0) rotateZ(0);filter:brightness(1)}60%{filter:brightness(.8)}to{transform:rotateX(92deg) rotateZ(-2deg) translateY(-3%);filter:brightness(.5)}}
+@keyframes flipDown{from{transform:rotateX(92deg) rotateZ(-2deg) translateY(-3%);filter:brightness(.5)}to{transform:rotateX(0);filter:brightness(1)}}
 .flip-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:420px;margin:28px auto 8px}
 .flip-nav button,.flip-today{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
 .flip-nav button:hover,.flip-today:hover{border-color:var(--accent)}
@@ -75,7 +76,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-of
 </section>
 <section aria-label="Dad Proof calendar"><h2>Dad Proof: a feature for every day</h2>
 <div class="flip" id="flip" tabindex="0" aria-roledescription="flip calendar" aria-label="Dad Proof calendar. Use the arrows or swipe to flip days.">
-<div class="stack"><img id="flip-page" src="/assets/calendar/day-01.jpg" width="720" height="1194" alt="Day 1 of any month: Dad Proof feature"></div>
+<div class="stack"><img id="flip-page" src="/assets/calendar/day-01.jpg" width="720" height="1093" alt="Day 1 of any month: Dad Proof feature"></div>
 </div>
 <div class="flip-nav"><button type="button" id="flip-prev" aria-label="Previous day">‹ Back</button><span id="flip-day" class="meta">Day 1 of 31</span><button type="button" id="flip-next" aria-label="Next day">Next ›</button></div>
 <button type="button" id="flip-today" class="flip-today">Today</button>
